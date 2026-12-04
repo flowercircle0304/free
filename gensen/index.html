@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>源泉徴収税額の計算機｜イラスト・デザイン・原稿料の報酬から手取りと請求額を計算</title>
+<link rel="canonical" href="https://flowercircle0304.github.io/free/gensen/">
+<meta name="description" content="イラスト・デザイン・原稿料などの報酬から差し引かれる源泉徴収税額（10.21%／20.42%）と振込額を計算。ほしい手取りから請求額を逆算する機能つき。登録不要の無料ツール。">
+<style>
+  :root { --bg:#fafaf7; --fg:#1f2328; --muted:#5b6470; --line:#e3e3dc; --accent:#2f6f5e; --card:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#16181b; --fg:#e8e8e3; --muted:#a0a7b0; --line:#30343a; --accent:#6cc3a9; --card:#1e2125; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif; background:var(--bg); color:var(--fg); line-height:1.7; }
+  main { max-width:760px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:1.5rem; line-height:1.4; margin:0 0 8px; }
+  h2 { font-size:1.15rem; margin:40px 0 8px; }
+  .lead, .note { color:var(--muted); }
+  .note { font-size:.85rem; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:16px; }
+  label { display:block; font-weight:600; margin-bottom:4px; font-size:.9rem; }
+  input, select { width:100%; font-size:1rem; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--fg); }
+  .row { display:flex; gap:10px; flex-wrap:wrap; } .row > div { flex:1 1 150px; }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+  th, td { padding:6px 4px; border-bottom:1px solid var(--line); text-align:right; font-size:.9rem; }
+  th { color:var(--muted); font-weight:600; font-size:.8rem; }
+  td:first-child, th:first-child { text-align:left; }
+  td input { padding:6px 8px; }
+  button { font-size:.9rem; padding:6px 12px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--fg); cursor:pointer; }
+  .result { border-left:4px solid var(--accent); padding:12px 16px; background:var(--card); border-radius:8px; margin:12px 0; }
+  .big { font-size:1.4rem; font-weight:700; }
+  a { color:var(--accent); }
+  footer { margin-top:48px; font-size:.8rem; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>源泉徴収税額の計算機（報酬・料金）</h1>
+  <p class="lead">イラスト・デザイン・原稿料などの報酬を法人などから受け取るときに差し引かれる源泉徴収税額と、実際に振り込まれる金額を計算します。ほしい振込額から請求額を逆算することもできます。入力内容はどこにも送信されません。</p>
+
+  <h2>1. 報酬額から源泉徴収税額と振込額を計算</h2>
+  <div class="card">
+    <div class="row">
+      <div><label for="amt">報酬額（税抜・円）</label><input id="amt" type="number" min="0" value="50000"></div>
+      <div><label for="ctax">消費税</label><select id="ctax">
+        <option value="sep">10%を上乗せし、請求書で区分して記載する</option>
+        <option value="inc">上乗せするが区分しない（税込額で計算）</option>
+        <option value="none">上乗せしない（免税事業者で税込価格としない等）</option>
+      </select></div>
+    </div>
+    <div id="out1" aria-live="polite"></div>
+    <p class="note">源泉徴収税額は、1回の支払額が100万円以下なら「支払額 × 10.21%」、100万円を超える部分は「（支払額 − 100万円）× 20.42% ＋ 102,100円」です（1円未満切り捨て）。請求書などで消費税額が明確に区分されていれば、税抜の金額に対して計算できます。</p>
+  </div>
+
+  <h2>2. ほしい振込額から請求額を逆算</h2>
+  <div class="card">
+    <div class="row">
+      <div><label for="want">振り込んでほしい金額（円）</label><input id="want" type="number" min="0" value="50000"></div>
+      <div><label for="ctax2">消費税</label><select id="ctax2">
+        <option value="sep">10%を上乗せし、区分して記載する</option>
+        <option value="none">上乗せしない</option>
+      </select></div>
+    </div>
+    <div id="out2" aria-live="polite"></div>
+  </div>
+
+  <h2>3. 1年間に差し引かれた源泉徴収税額</h2>
+  <div class="card">
+    <p class="note" style="margin-top:0">取引先ごとに、1年間に差し引かれた源泉徴収税額を入れてください。支払調書が届かない場合も、入金額と請求額の差から確認できます。</p>
+    <table><thead><tr><th>取引先</th><th>源泉徴収税額（円）</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+    <p><button id="add" type="button">＋ 取引先を追加</button></p>
+    <div id="out3" aria-live="polite"></div>
+  </div>
+
+  <h2>源泉徴収の基本</h2>
+  <div class="card note">
+    <ul>
+      <li>個人に原稿料・デザイン料・講演料などを支払う法人や、給与を支払っている個人事業主（源泉徴収義務者）は、報酬から所得税と復興特別所得税を差し引いて納めます。給与を支払っていない個人から受け取る報酬は、ふつう源泉徴収されません。</li>
+      <li>イラストの制作料は、源泉徴収の対象となる「デザインの報酬」に当たるとされています。</li>
+      <li>差し引かれた税額は前払いした所得税として扱われ、確定申告で精算されます。経費が多い人や所得が少ない人は、確定申告をすると一部または全部が還付されることがあります。</li>
+      <li>確定申告では、売上（収入金額）は差し引かれる前の金額で記入し、源泉徴収税額は別の欄に記入します。振込額だけを売上にしないよう注意してください。</li>
+    </ul>
+    <p>参考: <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2795.htm">国税庁 No.2795 原稿料や講演料を支払ったとき</a> ／ <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2502.htm">国税庁 No.2502 源泉徴収義務者とは</a></p>
+  </div>
+
+  <div class="card" style="margin-top:24px;border-color:#2f6f5e">
+    <b>源泉徴収つきの請求書を毎回作るのが面倒な方へ</b>
+    <p style="margin:6px 0 8px">品目と金額を入れるだけで消費税・源泉徴収税額・差引請求額を計算する請求書と、入金の管理、年間の源泉徴収税額の集計ができるスプレッドシートを用意しました。</p>
+    <a href="https://creator-okane.booth.pm/items/9270686">請求書テンプレート（インボイス・源泉徴収対応）＆入金管理シート 480円（BOOTH）</a>
+  </div>
+
+  <footer>
+    <p>このツールは一般的な目安を示すもので、税務上の判断を保証するものではありません。最終的な判断は国税庁の情報や税務署・税理士にご確認ください。</p>
+    <p><a href="../">副業クリエイターのお金の道具箱</a>：<a href="../tesuryo/">手数料・手取り計算機</a> ／ <a href="../nedan/">販売価格の逆算</a> ／ <a href="../genka/">原価・売上原価計算機</a> ／ <a href="../gensen/">源泉徴収税額の計算機</a> ／ <a href="../anbun/">家事按分計算機</a> ／ <a href="../shinkoku/">申告要否チェッカー</a></p>
+  </footer>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const yen = (n) => Math.round(n).toLocaleString("ja-JP") + "円";
+const num = (el) => Math.max(0, Math.floor(Number(el.value) || 0));
+const wh = (b) => b <= 1000000 ? Math.floor(b * 0.1021) : Math.floor((b - 1000000) * 0.2042) + 102100;
+function calc(base, mode) {
+  const ct = mode === "none" ? 0 : Math.floor(base * 0.1);
+  const total = base + ct;
+  const tax = wh(mode === "sep" ? base : total);
+  return { ct, total, tax, net: total - tax };
+}
+function render() {
+  const a = num($("#amt")), m = $("#ctax").value, r = calc(a, m);
+  $("#out1").innerHTML = `<div class="result">源泉徴収税額<div class="big">${yen(r.tax)}</div>報酬 ${yen(a)}${m === "none" ? "" : " ＋ 消費税 " + yen(r.ct)} ＝ 請求額 ${yen(r.total)}<br>振込額（請求額 − 源泉徴収税額）<b>${yen(r.net)}</b></div>`
+    + (m === "inc" ? `<div class="result">消費税を区分して記載すると、源泉徴収税額は ${yen(calc(a, "sep").tax)} になり、振込額が ${yen(calc(a, "sep").net - r.net)} 増えます。</div>` : "");
+  const w = num($("#want")), m2 = $("#ctax2").value;
+  let b = Math.max(0, Math.floor(w / (m2 === "sep" ? 1.1 - 0.1021 : 1 - 0.1021)) - 20);
+  while (calc(b, m2).net < w) b++;
+  const r2 = calc(b, m2);
+  $("#out2").innerHTML = `<div class="result">請求する報酬額（税抜）<div class="big">${yen(b)}</div>${m2 === "sep" ? "消費税 " + yen(r2.ct) + " を加えた請求額 " + yen(r2.total) + " ／ " : ""}源泉徴収税額 ${yen(r2.tax)} ／ 振込額 ${yen(r2.net)}</div>`;
+  let s = 0;
+  document.querySelectorAll("#rows tr").forEach((tr) => { s += Math.max(0, Number(tr.querySelectorAll("input")[1].value) || 0); });
+  $("#out3").innerHTML = `<div class="result">1年間の源泉徴収税額の合計<div class="big">${yen(s)}</div>確定申告書の「源泉徴収税額」欄に記入する金額の目安です。収入金額は差し引かれる前の金額で記入します。</div>`;
+}
+function addRow(name = "", v = "") {
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td><input value="${name}" aria-label="取引先"></td><td><input type="number" min="0" value="${v}" aria-label="源泉徴収税額"></td><td><button type="button" aria-label="この行を削除">×</button></td>`;
+  tr.querySelector("button").onclick = () => { tr.remove(); render(); };
+  tr.querySelectorAll("input").forEach((el) => el.addEventListener("input", render));
+  $("#rows").appendChild(tr);
+}
+addRow("A社（挿絵）", 5105); addRow("B社（ロゴデザイン）", 3063);
+$("#add").onclick = () => { addRow(); render(); };
+["#amt", "#ctax", "#want", "#ctax2"].forEach((s) => $(s).addEventListener("input", render));
+render();
+</script>
+</body>
+</html>
