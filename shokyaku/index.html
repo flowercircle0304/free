@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>減価償却の計算機｜パソコン・カメラ・車の経費を年ごとに計算（定額法・一括償却・少額特例）</title>
+<link rel="canonical" href="https://flowercircle0304.github.io/free/shokyaku/">
+<meta name="description" content="副業・個人事業で買ったパソコンやカメラなど10万円以上の備品の減価償却費を計算。定額法の年ごとの償却費、一括償却資産、青色申告の少額減価償却資産の特例、家事按分にも対応。登録不要の無料ツール。">
+<style>
+  :root { --bg:#fafaf7; --fg:#1f2328; --muted:#5b6470; --line:#e3e3dc; --accent:#2f6f5e; --card:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#16181b; --fg:#e8e8e3; --muted:#a0a7b0; --line:#30343a; --accent:#6cc3a9; --card:#1e2125; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif; background:var(--bg); color:var(--fg); line-height:1.7; }
+  main { max-width:760px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:1.5rem; line-height:1.4; margin:0 0 8px; }
+  h2 { font-size:1.15rem; margin:40px 0 8px; }
+  .lead, .note { color:var(--muted); }
+  .note { font-size:.85rem; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:16px; }
+  label { display:block; font-weight:600; margin-bottom:4px; font-size:.9rem; }
+  input, select { width:100%; font-size:1rem; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--fg); }
+  .row { display:flex; gap:10px; flex-wrap:wrap; } .row > div { flex:1 1 150px; }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+  th, td { padding:6px 4px; border-bottom:1px solid var(--line); text-align:right; font-size:.9rem; }
+  th { color:var(--muted); font-weight:600; font-size:.8rem; }
+  td:first-child, th:first-child { text-align:left; }
+  td input { padding:6px 8px; }
+  button { font-size:.9rem; padding:6px 12px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--fg); cursor:pointer; }
+  .result { border-left:4px solid var(--accent); padding:12px 16px; background:var(--card); border-radius:8px; margin:12px 0; }
+  .big { font-size:1.4rem; font-weight:700; }
+  a { color:var(--accent); }
+  footer { margin-top:48px; font-size:.8rem; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>減価償却の計算機（パソコン・カメラ・車など）</h1>
+  <p class="lead">10万円以上の備品を買ったときに、毎年いくら経費にできるかを計算します。定額法のほか、一括償却資産（20万円未満）や青色申告の少額減価償却資産の特例と比べられます。入力内容はどこにも送信されません。</p>
+
+  <div class="card">
+    <div class="row">
+      <div><label for="cost">取得価額（円）</label><input id="cost" type="number" min="0" value="198000"></div>
+      <div><label for="ym">使い始めた年月</label><input id="ym" type="month" value="2026-06"></div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <div><label for="life">耐用年数</label><select id="life"></select></div>
+      <div><label for="biz">事業で使う割合（%）</label><input id="biz" type="number" min="0" max="100" value="80"></div>
+      <div><label for="blue">申告の種類</label><select id="blue"><option value="1">青色申告</option><option value="0">白色申告</option></select></div>
+    </div>
+    <div id="out" aria-live="polite"></div>
+    <p class="note">定額法の1年分 ＝ 取得価額 × 償却率。使い始めた年は月数で按分し（12で割って使った月数を掛ける）、最後は1円を残します。経費にできるのは償却費に事業で使う割合を掛けた額です。1円未満は切り捨てて表示しています。</p>
+  </div>
+
+  <h2>年ごとの償却費（定額法）</h2>
+  <div class="card"><table><thead><tr><th>年</th><th>償却費</th><th>経費にできる額</th><th>年末の未償却残高</th></tr></thead><tbody id="tbl"></tbody></table></div>
+
+  <h2>金額によって選べる方法</h2>
+  <div class="card note">
+    <ul>
+      <li><b>10万円未満</b>：使い始めた年に全額を経費（消耗品費など）にできます。</li>
+      <li><b>10万円以上20万円未満</b>：「一括償却資産」として、3年間で3分の1ずつ経費にできます（月数の按分はしません）。</li>
+      <li><b>青色申告の少額減価償却資産の特例</b>：一定の要件を満たす青色申告者は、30万円未満（令和8年4月1日以後に取得したものは40万円未満）の資産を、年300万円までは使い始めた年に全額経費にできます。</li>
+      <li>上のどれにも当たらない場合や選ばない場合は、耐用年数に応じて毎年少しずつ経費にします（個人は届け出をしなければ定額法）。</li>
+      <li>主な耐用年数の目安：パソコン（サーバー用以外）4年、カメラ5年、普通自動車6年、軽自動車4年、事務机・いす（金属製）15年・（その他）8年。</li>
+    </ul>
+    <p>参考: <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm">国税庁 No.2100 減価償却のあらまし</a> ／ <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2106.htm">No.2106 定額法と定率法による減価償却</a> ／ <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/pdf/2100_01.pdf">主な減価償却資産の耐用年数表</a></p>
+  </div>
+
+  <div class="card" style="margin-top:24px;border-color:#2f6f5e">
+    <b>備品が増えてきたら、固定資産台帳でまとめて管理</b>
+    <p style="margin:6px 0 8px">資産を1行ずつ登録すると、その年の償却費・経費にできる額・年末の残高を自動で計算し、確定申告の「減価償却費の計算」欄に書き写せる形で一覧にするスプレッドシートを用意しました。</p>
+    <a href="https://creator-okane.booth.pm/">固定資産台帳・減価償却シート（BOOTH）</a>
+  </div>
+
+  <footer>
+    <p>このツールは一般的な目安を示すもので、税務上の判断を保証するものではありません。最終的な判断は国税庁の情報や税務署・税理士にご確認ください。</p>
+    <p><a href="../">副業クリエイターのお金の道具箱</a>：<a href="../tesuryo/">手数料・手取り計算機</a> ／ <a href="../nedan/">販売価格の逆算</a> ／ <a href="../genka/">原価・売上原価計算機</a> ／ <a href="../gensen/">源泉徴収税額の計算機</a> ／ <a href="../shokyaku/">減価償却の計算機</a> ／ <a href="../anbun/">家事按分計算機</a> ／ <a href="../shinkoku/">申告要否チェッカー</a></p>
+  </footer>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const yen = (n) => Math.floor(n).toLocaleString("ja-JP") + "円";
+const LIVES = [[2,"2年"],[3,"3年"],[4,"4年（パソコンなど）"],[5,"5年（カメラなど）"],[6,"6年（普通自動車など）"],[8,"8年（木製の机・いすなど）"],[10,"10年"],[15,"15年（金属製の机・いすなど）"]];
+$("#life").innerHTML = LIVES.map(([n, t]) => `<option value="${n}"${n === 4 ? " selected" : ""}>${t}</option>`).join("");
+const rate = (n) => Math.ceil(1000 / n - 1e-9) / 1000;
+function schedule(cost, y0, m0, n) {
+  const r = rate(n), full = Math.floor(cost * r), first = Math.floor(cost * r * (13 - m0) / 12);
+  const rows = []; let book = cost, y = y0;
+  while (book > 1 && rows.length < 60) {
+    const d = Math.min(y === y0 ? first : full, book - 1);
+    book -= d; rows.push([y, d, book]); y++;
+  }
+  return { r, rows };
+}
+function render() {
+  const cost = Math.max(0, Math.floor(Number($("#cost").value) || 0));
+  const [ys, ms] = ($("#ym").value || "2026-01").split("-"); const y0 = +ys, m0 = +ms;
+  const n = +$("#life").value, biz = Math.min(100, Math.max(0, Number($("#biz").value) || 0)) / 100, blue = $("#blue").value === "1";
+  const lim = (y0 > 2026 || (y0 === 2026 && m0 >= 4)) ? 400000 : 300000;
+  const { r, rows } = schedule(cost, y0, m0, n);
+  const first = rows.length ? rows[0][1] : 0;
+  let h = `<div class="result">定額法（償却率 ${r.toFixed(3)}）で ${y0}年に経費にできる額<div class="big">${yen(first * biz)}</div>償却費 ${yen(first)} × 事業割合 ${Math.round(biz * 100)}%（${13 - m0}か月分）</div>`;
+  if (cost < 100000) h += `<div class="result">10万円未満なので、${y0}年に全額 <b>${yen(cost * biz)}</b> を経費にできます。</div>`;
+  else {
+    if (cost < 200000) h += `<div class="result">一括償却資産を選ぶと、${y0}年〜${y0 + 2}年の3年間、毎年 <b>${yen(cost / 3 * biz)}</b> を経費にできます。</div>`;
+    if (cost < lim) h += blue ? `<div class="result">青色申告の少額減価償却資産の特例（${lim / 10000}万円未満）を使うと、${y0}年に全額 <b>${yen(cost * biz)}</b> を経費にできます（年300万円まで）。</div>`
+                              : `<div class="result">青色申告なら、少額減価償却資産の特例で ${y0}年に全額を経費にできる金額です。</div>`;
+  }
+  $("#out").innerHTML = h;
+  $("#tbl").innerHTML = rows.map(([y, d, b]) => `<tr><td>${y}年</td><td>${yen(d)}</td><td>${yen(d * biz)}</td><td>${yen(b)}</td></tr>`).join("");
+}
+["#cost", "#ym", "#life", "#biz", "#blue"].forEach((s) => $(s).addEventListener("input", render));
+render();
+</script>
+</body>
+</html>
