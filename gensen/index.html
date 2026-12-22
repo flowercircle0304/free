@@ -13,6 +13,7 @@
 <meta property="og:site_name" content="副業クリエイターのお金の道具箱">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "源泉徴収税額の計算機（報酬・料金）", "url": "https://flowercircle0304.github.io/free/gensen/", "description": "イラスト・デザイン・原稿料などの報酬から差し引かれる源泉徴収税額（10.21%／20.42%）と振込額を計算。ほしい手取りから請求額を逆算する機能つき。登録不要の無料ツール。", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "報酬から引かれる源泉徴収の税率は？", "acceptedAnswer": {"@type": "Answer", "text": "1回の支払額が100万円以下なら10.21%です。100万円を超える場合は、100万円を超える部分に20.42%がかかり、（支払額−100万円）×20.42%＋102,100円になります。"}}, {"@type": "Question", "name": "消費税の分も源泉徴収の対象になりますか？", "acceptedAnswer": {"@type": "Answer", "text": "請求書などで報酬の額と消費税の額がはっきり分かれている場合は、消費税を除いた金額だけを対象に計算してかまいません。分かれていない場合は、消費税を含めた金額が対象です。"}}, {"@type": "Question", "name": "個人のお客さんからの依頼でも源泉徴収されますか？", "acceptedAnswer": {"@type": "Answer", "text": "源泉徴収をするのは法人や、給与を支払っている個人事業主などの源泉徴収義務者です。給与を支払っていない個人から受け取る報酬は、ふつう源泉徴収されません。"}}, {"@type": "Question", "name": "確定申告では売上をいくらと書けばよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "源泉徴収される前の報酬額を売上（収入金額）として書き、差し引かれた源泉徴収税額は別の欄に書きます。振込額だけを売上にしないよう注意してください。"}}]}</script>
 <style>
   :root { --bg:#fafaf7; --fg:#1f2328; --muted:#5b6470; --line:#e3e3dc; --accent:#2f6f5e; --card:#fff; }
   @media (prefers-color-scheme: dark) { :root { --bg:#16181b; --fg:#e8e8e3; --muted:#a0a7b0; --line:#30343a; --accent:#6cc3a9; --card:#1e2125; } }
@@ -36,6 +37,7 @@
   .result { border-left:4px solid var(--accent); padding:12px 16px; background:var(--card); border-radius:8px; margin:12px 0; }
   .big { font-size:1.4rem; font-weight:700; }
   a { color:var(--accent); }
+  details { border-bottom:1px solid var(--line); padding:8px 0; } summary { font-weight:600; cursor:pointer; }
   footer { margin-top:48px; font-size:.8rem; color:var(--muted); }
 </style>
 </head>
@@ -87,6 +89,15 @@
       <li>確定申告では、売上（収入金額）は差し引かれる前の金額で記入し、源泉徴収税額は別の欄に記入します。振込額だけを売上にしないよう注意してください。</li>
     </ul>
     <p>参考: <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2795.htm">国税庁 No.2795 原稿料や講演料を支払ったとき</a> ／ <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2502.htm">国税庁 No.2502 源泉徴収義務者とは</a></p>
+  </div>
+
+  <h2>よくある質問</h2>
+  <div class="card">
+    <details><summary>報酬から引かれる源泉徴収の税率は？</summary><p>1回の支払額が100万円以下なら10.21%です。100万円を超える場合は、100万円を超える部分に20.42%がかかり、（支払額−100万円）×20.42%＋102,100円になります。</p></details>
+    <details><summary>消費税の分も源泉徴収の対象になりますか？</summary><p>請求書などで報酬の額と消費税の額がはっきり分かれている場合は、消費税を除いた金額だけを対象に計算してかまいません。分かれていない場合は、消費税を含めた金額が対象です。</p></details>
+    <details><summary>個人のお客さんからの依頼でも源泉徴収されますか？</summary><p>源泉徴収をするのは法人や、給与を支払っている個人事業主などの源泉徴収義務者です。給与を支払っていない個人から受け取る報酬は、ふつう源泉徴収されません。</p></details>
+    <details><summary>確定申告では売上をいくらと書けばよいですか？</summary><p>源泉徴収される前の報酬額を売上（収入金額）として書き、差し引かれた源泉徴収税額は別の欄に書きます。振込額だけを売上にしないよう注意してください。</p></details>
+    <p class="note" style="margin:8px 0 0">申告までにやることは<a href="../junbi/">確定申告の準備チェックリスト</a>で時期別に確認できます。</p>
   </div>
 
   <div class="card" style="margin-top:24px;border-color:#2f6f5e">
